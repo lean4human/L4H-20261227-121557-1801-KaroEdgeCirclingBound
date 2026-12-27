@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "fbdd21ea303cb3a2e15cb00f16f5943cdb4744e787222ecf3eaaf3920c20f7e2",
-      "source": {
-        "revision": "e9c11fb706cf52e376e4191936d8f1c0a651c360",
-        "path": "README.md",
-        "sha256": "f30579e5bc6eb9875d3169a58681869b6106411a8842c16f12d104ba345d5e6f",
-        "authors": [
-          "Karo"
-        ],
-        "locator": "MathOverflow question 445695, first revision, first paragraph, edge labels, common endpoint condition and final question about the ceiling bound.",
-        "prior_credit": "Karo posed the question on MathOverflow and also posted it as user336268 on Mathematics Stack Exchange. In replies to Fedor Petrov, domotorp and Vinicius dos Santos, Karo explained what can be circled and which vertices count. Misha Lavrov clarified the common endpoint condition with the author’s agreement. Steven proposed a matching argument for a weaker condition. Ilya Bogdanov suggested a possible weaker bound in a comment."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite simple undirected graph on $k$ vertices. Each edge carries a pair chosen from $\\{1,2\\},\\{1,3\\},\\{2,3\\}$. On each edge one may circle neither number, either one, or both. A vertex sees a number if it is circled on some incident edge. A marking is valid if each edge has at least one endpoint that sees both numbers of that edge.\n\nFor every graph and every assignment of pairs, is there a valid marking that circles at most $\\lceil 3k/2\\rceil$ numbers in total?",
@@ -35,7 +23,43 @@
           "title": "Karo 关于在图的边上圈数字的个数上界问题",
           "value": "一个圈可以同时帮助多条相邻的边。问题在于能否把总圈数限制在只由顶点数决定的上界内，同时让每条边都有一个端点看到两个所需的数字。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The edgeless graph permits the empty marking even for zero vertices. Isolated vertices count. On a single edge both numbers may be circled. Adding one before integer division by two gives the required ceiling for both parities of k.",
+        "correspondence": {
+          "conclusion": "The number of marked occurrences is at most the ceiling of three halves of the number of vertices. For each edge one endpoint sees both labels.",
+          "correspondence": "A mark consists of an edge and one of its two displayed codes. Set cardinality counts the same code on two different edges twice. Incidence means equality to either endpoint. For each edge the endpoint is chosen before quantifying over its two codes. Each code can have its own witnessing edge at this endpoint, including the edge being checked.",
+          "definitions": "Number all vertices from zero to one less than k. Store each unordered edge as an increasing pair of vertices in a finite set. Codes zero, one and two represent the printed numbers one, two and three respectively. The omitted code specifies a pair of labels.",
+          "hypotheses": "Each edge has two distinct endpoints. Increasing order rules out loops and repeated orientations. The set representation prevents repeated edges. The missing code can be chosen arbitrarily on each edge, and its values on nonedges have no effect.",
+          "reviewer": "site-review-rDAZolTk_xCBu2DmOILRgsoIWfG6NFCKvRQWNKJ_t1A",
+          "scope": "The edgeless graph permits the empty marking even for zero vertices. Isolated vertices count. On a single edge both numbers may be circled. Adding one before integer division by two gives the required ceiling for both parities of k.",
+          "source_statement": "Let $G$ be a finite simple undirected graph on $k$ vertices. Each edge carries a pair chosen from $\\{1,2\\},\\{1,3\\},\\{2,3\\}$. On each edge one may circle neither number, either one, or both. A vertex sees a number if it is circled on some incident edge. A marking is valid if each edge has at least one endpoint that sees both numbers of that edge.\n\nFor every graph and every assignment of pairs, is there a valid marking that circles at most $\\lceil 3k/2\\rceil$ numbers in total?"
+        },
+        "dependencies": "Natural number arithmetic, finite ordinals, ordered pairs, finite sets and their cardinalities.",
+        "domains": "Number all vertices from zero to one less than k. Store each unordered edge as an increasing pair of vertices in a finite set. Codes zero, one and two represent the printed numbers one, two and three respectively. The omitted code specifies a pair of labels.",
+        "evidence": {
+          "audit_sha256": "be373760ab14da890594a7ee5230cc097e210c233642a714fef36af767023cd8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a69056f31387a7d09724f59dae7c18c421ef9704949cd65b12b58b6de7de2f3e"
+        },
+        "nonvacuity": "There are three possible labels even for a single edge on two vertices. The source triangle uses all three labels and exhibits a marking.",
+        "preparer": "site-publication-e9c11fb706cf52e376e4191936d8f1c0a651c360",
+        "reviewer": "site-review-rDAZolTk_xCBu2DmOILRgsoIWfG6NFCKvRQWNKJ_t1A",
+        "source_sha256": "f30579e5bc6eb9875d3169a58681869b6106411a8842c16f12d104ba345d5e6f",
+        "target_digest": "fbdd21ea303cb3a2e15cb00f16f5943cdb4744e787222ecf3eaaf3920c20f7e2"
+      },
+      "source": {
+        "authors": [
+          "Karo"
+        ],
+        "locator": "MathOverflow question 445695, first revision, first paragraph, edge labels, common endpoint condition and final question about the ceiling bound.",
+        "path": "README.md",
+        "prior_credit": "Karo posed the question on MathOverflow and also posted it as user336268 on Mathematics Stack Exchange. In replies to Fedor Petrov, domotorp and Vinicius dos Santos, Karo explained what can be circled and which vertices count. Misha Lavrov clarified the common endpoint condition with the author’s agreement. Steven proposed a matching argument for a weaker condition. Ilya Bogdanov suggested a possible weaker bound in a comment.",
+        "revision": "e9c11fb706cf52e376e4191936d8f1c0a651c360",
+        "sha256": "f30579e5bc6eb9875d3169a58681869b6106411a8842c16f12d104ba345d5e6f"
+      },
+      "state": "ready",
+      "target_digest": "fbdd21ea303cb3a2e15cb00f16f5943cdb4744e787222ecf3eaaf3920c20f7e2"
     }
   }
 }
