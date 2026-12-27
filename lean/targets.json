@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-121557-1801-KaroEdgeCirclingBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fbdd21ea303cb3a2e15cb00f16f5943cdb4744e787222ecf3eaaf3920c20f7e2",
+      "source": {
+        "revision": "e9c11fb706cf52e376e4191936d8f1c0a651c360",
+        "path": "README.md",
+        "sha256": "f30579e5bc6eb9875d3169a58681869b6106411a8842c16f12d104ba345d5e6f",
+        "authors": [
+          "Karo"
+        ],
+        "locator": "MathOverflow question 445695, first revision, first paragraph, edge labels, common endpoint condition and final question about the ceiling bound.",
+        "prior_credit": "Karo posed the question on MathOverflow and also posted it as user336268 on Mathematics Stack Exchange. In replies to Fedor Petrov, domotorp and Vinicius dos Santos, Karo explained what can be circled and which vertices count. Misha Lavrov clarified the common endpoint condition with the author’s agreement. Steven proposed a matching argument for a weaker condition. Ilya Bogdanov suggested a possible weaker bound in a comment."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple undirected graph on $k$ vertices. Each edge carries a pair chosen from $\\{1,2\\},\\{1,3\\},\\{2,3\\}$. On each edge one may circle neither number, either one, or both. A vertex sees a number if it is circled on some incident edge. A marking is valid if each edge has at least one endpoint that sees both numbers of that edge.\n\nFor every graph and every assignment of pairs, is there a valid marking that circles at most $\\lceil 3k/2\\rceil$ numbers in total?",
+          "title": "Karo’s bound for circling numbers on the edges of a graph",
+          "value": "A circle can help several neighbouring edges at once. The challenge is to use this sharing within a budget depending only on the vertex count while keeping both witnesses at one endpoint of each edge."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有 $k$ 个顶点的有限简单无向图。每条边写有一对数字，取自 $\\{1,2\\},\\{1,3\\},\\{2,3\\}$ 中的一对。每条边上可以不圈、圈一个或圈两个数字。若某个数字在与顶点相接的一条边上被圈出，就说该顶点看到了这个数字。若每条边都至少有一个端点能同时看到这条边上的两个数字，就称这种圈法合格。\n\n对任意这样的图和任意数字对的分配，是否总有一种合格的圈法，使圈出的数字总数至多为 $\\lceil 3k/2\\rceil$？",
+          "title": "Karo 关于在图的边上圈数字的个数上界问题",
+          "value": "一个圈可以同时帮助多条相邻的边。问题在于能否把总圈数限制在只由顶点数决定的上界内，同时让每条边都有一个端点看到两个所需的数字。"
+        }
+      }
+    }
+  }
 }
