@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "On zero and one vertices no edges are allowed and the empty marking works.",
+      "clause": "vertices",
+      "conclusion": "The budget uses the size of the original vertex set rather than the number of nonisolated vertices.",
+      "definitions": "Fin k is the full vertex universe, including vertices unused by every edge.",
+      "dependencies": "The model uses the canonical finite type of the declared size to encode an arbitrary labeled vertex set.",
+      "hypotheses": "The source assumes a specified finite vertex set and no minimum degree.",
+      "nonvacuity": "A three-vertex triangle and a four-vertex path are admissible instances.",
+      "quantifiers": "The universal quantifier covers all natural vertex counts and all edge sets of the required type.",
+      "scope_and_credit": "The author clarified on MathOverflow that the count refers to all vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is permitted and a single edge can be encoded using its smaller endpoint first.",
+      "clause": "edges",
+      "conclusion": "Edge incidence checks both entries so the representation does not orient the marking rule.",
+      "definitions": "Ordering the two endpoints is a canonical representation of one undirected edge.",
+      "dependencies": "Only Finset membership and the usual order on the finite vertex type are used.",
+      "hypotheses": "Strict inequality excludes loops and the finite set excludes duplicate edges.",
+      "nonvacuity": "Relabeling the vertices enumerates any finite simple graph as permitted increasing pairs.",
+      "quantifiers": "Every finite set of ordered vertex pairs with strictly increasing endpoints is included.",
+      "scope_and_credit": "The first paragraph refers to pairs of distinct vertices that are connected by an edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty edge set imposes no label choices on actual edges.",
+      "clause": "labels",
+      "conclusion": "The three missing-label choices give precisely the three possible source pairs.",
+      "definitions": "Each missing label leaves exactly two permitted symbols among the three possible symbols.",
+      "dependencies": "The complement of one symbol in Fin 3 represents the given pair without an ordering of the symbols.",
+      "hypotheses": "Values at nonedges have no effect because the marking and covering conditions both require edge membership.",
+      "nonvacuity": "A triangle whose edges respectively miss three, two and one exhibits all permitted pairs.",
+      "quantifiers": "The target quantifies independently over every missing-label function on the ambient pair type.",
+      "scope_and_credit": "The source names the symbols one, two and three. The finite type renumbers them from zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a graph with one edge both symbols may be circled on that edge to satisfy the rule.",
+      "clause": "circles",
+      "conclusion": "The representation permits neither occurrence, one occurrence or both occurrences on a single edge.",
+      "definitions": "An occurrence consists of an edge together with one symbol on that edge.",
+      "dependencies": "Finset cardinality counts the selected edge-symbol pairs exactly once each.",
+      "hypotheses": "Every chosen occurrence must be on an actual edge and may not use its missing symbol.",
+      "nonvacuity": "The same symbol circled on two different edges gives two distinct set elements.",
+      "quantifiers": "After the graph and labels are fixed, the target chooses one finite set of circled occurrences.",
+      "scope_and_credit": "The author's public reply confirms that both symbols on one edge may be circled.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a single edge either endpoint can witness coverage when both occurrences are marked.",
+      "clause": "endpoint",
+      "conclusion": "The same endpoint is required to see both labels of its edge.",
+      "definitions": "The incident predicate means that the vertex is one of the two endpoints of the edge.",
+      "dependencies": "The placement of the existential quantifier before the universal symbol quantifier enforces the shared endpoint.",
+      "hypotheses": "A witnessing vertex must belong to the specific edge whose coverage is being checked.",
+      "nonvacuity": "In the checked triangle the witnesses for the three edges are respectively the second, first and third vertices.",
+      "quantifiers": "The existential endpoint is chosen separately for each edge before checking its two labels.",
+      "scope_and_credit": "Karo expressly rejected the split-endpoint reading in the cross-post comments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the middle edge of the checked path, separate endpoints see the different demanded symbols but neither sees both.",
+      "clause": "both",
+      "conclusion": "The conjunction of the two visibility demands is enforced for one chosen endpoint.",
+      "definitions": "The two remaining symbols form the required pair even when the edge is not the one on which a witness lies.",
+      "dependencies": "The target uses the complement of the missing symbol to obtain the two demands uniformly.",
+      "hypotheses": "Only the symbols actually written on that edge need to be visible there.",
+      "nonvacuity": "The triangle witness shows that one endpoint can receive the two required symbols from different edges.",
+      "quantifiers": "For the selected endpoint, the condition runs over every symbol other than the missing one.",
+      "scope_and_credit": "The first paragraph gives the common requirement for all three edge labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edge under inspection may also serve as a witness edge because it is incident with its chosen endpoint.",
+      "clause": "witness",
+      "conclusion": "The two symbols may come from different incident edges, or both may come from one incident edge.",
+      "definitions": "Seeing a symbol means it was circled on some edge incident with the chosen vertex.",
+      "dependencies": "Membership in the same global set of circles ensures that witnesses for different edges may reuse occurrences.",
+      "hypotheses": "A witness edge must belong to the graph and the relevant edge-symbol pair must belong to the marking.",
+      "nonvacuity": "In the triangle the first vertex sees one and three from the two different edges that meet there.",
+      "quantifiers": "For each required symbol the witnessing incident edge is chosen after the endpoint is fixed.",
+      "scope_and_credit": "The source asks about adjacency to a circled occurrence, which the formal incidence predicate encodes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The budget is zero for zero vertices, three for two vertices and five for three vertices.",
+      "clause": "budget",
+      "conclusion": "The cardinality counts occurrences, so repeated symbols on different edges each cost one.",
+      "definitions": "The natural quotient of three times the vertex count plus one by two is the usual ceiling.",
+      "dependencies": "The equality with the ceiling follows by the even and odd cases for the natural total of three times the count.",
+      "hypotheses": "No restriction on the parity of the vertex count or the number of edges is imposed.",
+      "nonvacuity": "The supplied triangle has three circles, which is within its budget of five.",
+      "quantifiers": "The budget bounds the marking chosen separately for each graph and each pair assignment.",
+      "scope_and_credit": "The claimed budget is the exact ceiling in the first paragraph of the assigned first revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a69056f31387a7d09724f59dae7c18c421ef9704949cd65b12b58b6de7de2f3e",
+  "repository": "lean4human/L4H-20261227-121557-1801-KaroEdgeCirclingBound",
+  "reviewer_operation": "site-review-rDAZolTk_xCBu2DmOILRgsoIWfG6NFCKvRQWNKJ_t1A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The comparison covers the fixed finite vertex set, one undirected edge per increasing pair, an unrestricted assignment of the required three pairs, per-occurrence circles, the common covering endpoint, two incident witnesses and the original ceiling. The compiled target has precisely those quantifiers and evaluates both the triangle and the separate-endpoint test as claimed.",
+  "source_digest": "f30579e5bc6eb9875d3169a58681869b6106411a8842c16f12d104ba345d5e6f",
+  "target_id": "proposition"
+}

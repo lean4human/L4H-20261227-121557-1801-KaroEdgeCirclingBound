@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$k$ vertices",
+      "id": "vertices",
+      "lean_fragment": "(k : Nat) (E : Finset (Fin k × Fin k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Some pairs of vertices are connected by an edge",
+      "id": "edges",
+      "lean_fragment": "(∀ e ∈ E, e.1 < e.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each edge is labeled either $\\{1,2\\}$, $\\{1,3\\}$, or $\\{2,3\\}$",
+      "id": "labels",
+      "lean_fragment": "missing : Fin k × Fin k → Fin 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "We can circle some of the numbers on the edges",
+      "id": "circles",
+      "lean_fragment": "∀ z ∈ C, z.1 ∈ E ∧ z.2 ≠ missing z.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some vertex adjacent to it must be adjacent",
+      "id": "endpoint",
+      "lean_fragment": "∀ e ∈ E, ∃ v : Fin k, karoIncident v e ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a circled $1$ and a circled $2$",
+      "id": "both",
+      "lean_fragment": "∀ c : Fin 3, c ≠ missing e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "adjacent to a circled $1$ and a circled $2$",
+      "id": "witness",
+      "lean_fragment": "∃ f ∈ E, karoIncident v f ∧ (f, c) ∈ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lceil 3k/2\\rceil",
+      "id": "budget",
+      "lean_fragment": "C.card ≤ (3 * k + 1) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e9c11fb706cf52e376e4191936d8f1c0a651c360",
+  "reading": {
+    "en": {
+      "contribution": "A circle can help several neighbouring edges at once. The challenge is to use this sharing within a budget depending only on the vertex count while keeping both witnesses at one endpoint of each edge.",
+      "credit": "Karo posed the question on MathOverflow and also posted it as user336268 on Mathematics Stack Exchange. In replies to Fedor Petrov, domotorp and Vinicius dos Santos, Karo explained what can be circled and which vertices count. Misha Lavrov clarified the common endpoint condition with the author’s agreement. Steven proposed a matching argument for a weaker condition. Ilya Bogdanov suggested a possible weaker bound in a comment.",
+      "motivation": "On a triangle carrying all three pairs, three circles suffice. Each vertex combines circles on two incident edges to meet the requirement for one of them.",
+      "statement": "Let $G$ be a finite simple undirected graph on $k$ vertices. Each edge carries a pair chosen from $\\{1,2\\},\\{1,3\\},\\{2,3\\}$. On each edge one may circle neither number, either one, or both. A vertex sees a number if it is circled on some incident edge. A marking is valid if each edge has at least one endpoint that sees both numbers of that edge.\n\nFor every graph and every assignment of pairs, is there a valid marking that circles at most $\\lceil 3k/2\\rceil$ numbers in total?",
+      "title": "Karo’s bound for circling numbers on the edges of a graph"
+    },
+    "zh": {
+      "contribution": "一个圈可以同时帮助多条相邻的边。问题在于能否把总圈数限制在只由顶点数决定的上界内，同时让每条边都有一个端点看到两个所需的数字。",
+      "credit": "Karo 在 MathOverflow 提出问题，也以 user336268 的名义在 Mathematics Stack Exchange 发帖。Karo 在回复 Fedor Petrov、domotorp 和 Vinicius dos Santos 时解释了圈数规则及顶点计数方式。Misha Lavrov 在作者认可下明确了同一端点的要求。Steven 的匹配方法针对较弱的条件。Ilya Bogdanov 在评论中提到一个可能的较宽上界。",
+      "motivation": "在三条边分别写有三种不同数字对的三角形上，圈三个数字就够了。每个顶点可以把两条相邻边上的圈合在一起，满足其中一条边的要求。",
+      "statement": "设 $G$ 为有 $k$ 个顶点的有限简单无向图。每条边写有一对数字，取自 $\\{1,2\\},\\{1,3\\},\\{2,3\\}$ 中的一对。每条边上可以不圈、圈一个或圈两个数字。若某个数字在与顶点相接的一条边上被圈出，就说该顶点看到了这个数字。若每条边都至少有一个端点能同时看到这条边上的两个数字，就称这种圈法合格。\n\n对任意这样的图和任意数字对的分配，是否总有一种合格的圈法，使圈出的数字总数至多为 $\\lceil 3k/2\\rceil$？",
+      "title": "Karo 关于在图的边上圈数字的个数上界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-121557-1801-KaroEdgeCirclingBound",
+  "review_scope": {
+    "boundary_cases": "The edgeless graph permits the empty marking even for zero vertices. Isolated vertices count. On a single edge both numbers may be circled. Adding one before integer division by two gives the required ceiling for both parities of k.",
+    "correspondence": {
+      "conclusion": "The number of marked occurrences is at most the ceiling of three halves of the number of vertices. For each edge one endpoint sees both labels.",
+      "correspondence": "A mark consists of an edge and one of its two displayed codes. Set cardinality counts the same code on two different edges twice. Incidence means equality to either endpoint. For each edge the endpoint is chosen before quantifying over its two codes. Each code can have its own witnessing edge at this endpoint, including the edge being checked.",
+      "definitions": "Number all vertices from zero to one less than k. Store each unordered edge as an increasing pair of vertices in a finite set. Codes zero, one and two represent the printed numbers one, two and three respectively. The omitted code specifies a pair of labels.",
+      "hypotheses": "Each edge has two distinct endpoints. Increasing order rules out loops and repeated orientations. The set representation prevents repeated edges. The missing code can be chosen arbitrarily on each edge, and its values on nonedges have no effect.",
+      "reviewer": "site-review-rDAZolTk_xCBu2DmOILRgsoIWfG6NFCKvRQWNKJ_t1A",
+      "scope": "The edgeless graph permits the empty marking even for zero vertices. Isolated vertices count. On a single edge both numbers may be circled. Adding one before integer division by two gives the required ceiling for both parities of k.",
+      "source_statement": "Let $G$ be a finite simple undirected graph on $k$ vertices. Each edge carries a pair chosen from $\\{1,2\\},\\{1,3\\},\\{2,3\\}$. On each edge one may circle neither number, either one, or both. A vertex sees a number if it is circled on some incident edge. A marking is valid if each edge has at least one endpoint that sees both numbers of that edge.\n\nFor every graph and every assignment of pairs, is there a valid marking that circles at most $\\lceil 3k/2\\rceil$ numbers in total?"
+    },
+    "dependencies": "Natural number arithmetic, finite ordinals, ordered pairs, finite sets and their cardinalities.",
+    "domains": "Number all vertices from zero to one less than k. Store each unordered edge as an increasing pair of vertices in a finite set. Codes zero, one and two represent the printed numbers one, two and three respectively. The omitted code specifies a pair of labels.",
+    "nonvacuity": "There are three possible labels even for a single edge on two vertices. The source triangle uses all three labels and exhibits a marking.",
+    "preparer": "site-publication-e9c11fb706cf52e376e4191936d8f1c0a651c360",
+    "reviewer": "site-review-rDAZolTk_xCBu2DmOILRgsoIWfG6NFCKvRQWNKJ_t1A",
+    "source_sha256": "f30579e5bc6eb9875d3169a58681869b6106411a8842c16f12d104ba345d5e6f",
+    "target_digest": "fbdd21ea303cb3a2e15cb00f16f5943cdb4744e787222ecf3eaaf3920c20f7e2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Karo"
+    ],
+    "locator": "MathOverflow question 445695, first revision, first paragraph, edge labels, common endpoint condition and final question about the ceiling bound.",
+    "path": "README.md",
+    "prior_credit": "Karo posed the question on MathOverflow and also posted it as user336268 on Mathematics Stack Exchange. In replies to Fedor Petrov, domotorp and Vinicius dos Santos, Karo explained what can be circled and which vertices count. Misha Lavrov clarified the common endpoint condition with the author’s agreement. Steven proposed a matching argument for a weaker condition. Ilya Bogdanov suggested a possible weaker bound in a comment.",
+    "revision": "e9c11fb706cf52e376e4191936d8f1c0a651c360",
+    "sha256": "f30579e5bc6eb9875d3169a58681869b6106411a8842c16f12d104ba345d5e6f"
+  },
+  "source_digest": "f30579e5bc6eb9875d3169a58681869b6106411a8842c16f12d104ba345d5e6f",
+  "sources": {
+    "README.md": {
+      "sha256": "f30579e5bc6eb9875d3169a58681869b6106411a8842c16f12d104ba345d5e6f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Card\n\ndef karoIncident {k : Nat} (v : Fin k) (e : Fin k × Fin k) : Prop :=\n  v = e.1 ∨ v = e.2\n\ndef karoValid {k : Nat} (E : Finset (Fin k × Fin k))\n    (missing : Fin k × Fin k → Fin 3)\n    (C : Finset ((Fin k × Fin k) × Fin 3)) : Prop :=\n  (∀ z ∈ C, z.1 ∈ E ∧ z.2 ≠ missing z.1) ∧\n  (∀ e ∈ E, ∃ v : Fin k, karoIncident v e ∧\n    ∀ c : Fin 3, c ≠ missing e →\n      ∃ f ∈ E, karoIncident v f ∧ (f, c) ∈ C)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Nat) (E : Finset (Fin k × Fin k)),\n    (∀ e ∈ E, e.1 < e.2) →\n    ∀ missing : Fin k × Fin k → Fin 3,\n      ∃ C : Finset ((Fin k × Fin k) × Fin 3),\n        karoValid E missing C ∧ C.card ≤ (3 * k + 1) / 2\n",
+    "state": "preparing",
+    "target_digest": "fbdd21ea303cb3a2e15cb00f16f5943cdb4744e787222ecf3eaaf3920c20f7e2"
+  },
+  "target_id": "proposition"
+}
